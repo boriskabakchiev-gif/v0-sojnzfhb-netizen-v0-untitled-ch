@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { ShoppingCart, Plus, Minus, Check } from "lucide-react"
 import { toast } from "sonner"
 import { useCart } from "@/context/cart-context"
+import { bgnToEur, trackMetaAddToCart } from "@/lib/meta-pixel"
 
 interface StickyBuyButtonProps {
   productId: string
@@ -63,6 +64,13 @@ export function StickyBuyButton({
         photourl: photoUrl || "",
         promo_buy_qty: promo_buy_qty || null,
         promo_free_qty: promo_free_qty || null,
+      })
+
+      trackMetaAddToCart({
+        productId,
+        productName: productTitle,
+        unitPriceEur: bgnToEur(productPrice),
+        quantity: finalQuantity,
       })
 
       toast.success(

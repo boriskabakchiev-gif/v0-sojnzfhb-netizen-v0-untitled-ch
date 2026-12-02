@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { StarRatingCompact } from "@/components/star-rating"
 import { productHref } from "@/lib/utils"
+import { trackMetaAddToCart } from "@/lib/meta-pixel"
 
 interface ProductCardProps {
   id: string
@@ -151,6 +152,12 @@ export function ProductCard({
       isEuropeanPrice: isEuropeanCustomer(),
     }
     addItem(itemToAdd)
+    trackMetaAddToCart({
+      productId: id,
+      productName: title,
+      unitPriceEur: displayEurPriceNumber ?? convertBgnToEur(priceForCart),
+      quantity: 1,
+    })
 
     toast({
       title: isEnglish ? "Product added to cart" : "Продуктът е добавен в количката",

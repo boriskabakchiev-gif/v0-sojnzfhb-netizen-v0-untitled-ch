@@ -5,6 +5,7 @@ import { ShoppingCart, Minus, Plus, Check } from "lucide-react"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { useCart } from "@/context/cart-context"
+import { bgnToEur, trackMetaAddToCart } from "@/lib/meta-pixel"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -61,6 +62,13 @@ export function ProductQuantityControls({
         photourl: photoUrl || "",
         promo_buy_qty: promo_buy_qty || null,
         promo_free_qty: promo_free_qty || null,
+      })
+
+      trackMetaAddToCart({
+        productId,
+        productName: productTitle,
+        unitPriceEur: eurPrice ?? bgnToEur(productPrice),
+        quantity: finalQuantity,
       })
 
       toast.success(
